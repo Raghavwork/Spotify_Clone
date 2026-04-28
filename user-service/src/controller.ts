@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 import type { AuthenticatedRequest } from './middleware.js';
 
 export const registerUser = tryCatch(async (req: Request, res: Response) => {
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body;
     let existingUser = await User.findOne({ email });
 
     if (existingUser) {
@@ -19,8 +19,8 @@ export const registerUser = tryCatch(async (req: Request, res: Response) => {
     const user = await User.create({
         name, 
         email, 
-        password: hashPassword
-    
+        password: hashPassword,
+        role
     });
     
     const token = jwt.sign({_id: user._id},
